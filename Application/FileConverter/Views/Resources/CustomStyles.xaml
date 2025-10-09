@@ -12,7 +12,7 @@
 
     <!-- Data validation styles -->
 
-    <Style TargetType="{x:Type TextBox}">
+    <!--<Style TargetType="{x:Type TextBox}">
         <Setter Property="Validation.ErrorTemplate">
             <Setter.Value>
                 <ControlTemplate>
@@ -28,11 +28,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
+    </Style>-->
 
     <!-- Button -->
 
-    <Style TargetType="{x:Type Button}">
+    <!--<Style TargetType="{x:Type Button}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -62,7 +62,7 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
+    </Style>-->
 
     <Style x:Key="TileButton" TargetType="{x:Type Button}">
         <Setter Property="Template">
@@ -70,8 +70,8 @@
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Grid x:Name="grid">
                         <Border x:Name="border" CornerRadius="8" BorderThickness="1"
-                                Background="{DynamicResource TileButton_BackgroundBrush}"
-                                BorderBrush="{DynamicResource TileButton_BorderBrush}">
+                                Background="{DynamicResource AppBarButtonBackground}"
+                                BorderBrush="{DynamicResource AppBarButtonBorderBrush}">
                         </Border>
                         <ContentPresenter HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -80,12 +80,12 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" TargetName="border" Value="{DynamicResource TileButton_IsMouseOver_BackgroundBrush}" />
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource TileButton_IsMouseOver_BorderBrush}" />
+                            <Setter Property="Background" TargetName="border" Value="{DynamicResource AppBarButtonBackgroundPointerOver}" />
+                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource AppBarButtonBorderBrushPointerOver}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" TargetName="border" Value="{DynamicResource TileButton_IsPressed_BackgroundBrush}" />
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource TileButton_IsPressed_BorderBrush}" />
+                            <Setter Property="Background" TargetName="border" Value="{DynamicResource AppBarButtonBackgroundPressed}" />
+                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource AppBarButtonBorderBrushPressed}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" TargetName="grid" Value="0.25"/>
@@ -97,7 +97,7 @@
     </Style>
 
     <Style TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="{DynamicResource Hyperlink_ForegroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkForeground}" />
     </Style>
 
     <Style TargetType="{x:Type controls:IconButton}">
@@ -137,17 +137,18 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
                     <Border Name="border" BorderThickness="1,1,1,0" CornerRadius="3,3,0,0"
-                            Background="{DynamicResource TabItem_BackgroundBrush}"
+                            Background="Transparent"
                             BorderBrush="{DynamicResource TabItem_BorderBrush}">
                         <ContentPresenter x:Name="contentSite"  
                             VerticalAlignment="Center"  
                             HorizontalAlignment="Center"  
                             ContentSource="Header"  
-                            Margin="18,4"/>
+                            Margin="18,4"
+                            TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" TargetName="border" Value="{DynamicResource TabItem_IsSelected_BackgroundBrush}" />
+                            <Setter Property="Background" TargetName="border" Value="Transparent" />
                             <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource TabItem_IsSelected_BorderBrush}" />
                             <Setter Property="TextElement.FontWeight" TargetName="contentSite" Value="Bold" />
                         </Trigger>
@@ -158,18 +159,18 @@
     </Style>
 
     <Style TargetType="{x:Type TabControl}">
-        <Setter Property="Background" Value="{DynamicResource TabControl_BackgroundBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource TabControl_BorderBrush}" />
     </Style>
 
     <Style TargetType="{x:Type TreeView}">
-        <Setter Property="Background" Value="{DynamicResource TreeView_BackgroundBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource TreeView_BorderBrush}" />
     </Style>
 
-    <Style TargetType="{x:Type Window}">
+    <!--<Style TargetType="{x:Type Window}">
         <Setter Property="Background" Value="{DynamicResource Window_BackgroundBrush}" />
-    </Style>
+    </Style>-->
 
 </ResourceDictionary>
     
